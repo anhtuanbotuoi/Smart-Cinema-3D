@@ -1,5 +1,7 @@
 # Smart Cinema 3D
 
+**[Mở bản chạy thử Smart Cinema 3D](https://smart-cinema-3d-studio.kh-ng-gian-l-1704.chatgpt.site)**
+
 Mô phỏng rạp phim 3D trên trình duyệt với 3 tầng, 18 phòng chiếu và 1.104 ghế. Bạn có thể đi từ vỉa hè vào rạp, mua vé, chọn combo, kiểm vé hoặc chuyển sang vai nhân viên và quản trị viên.
 
 ![Toàn cảnh Smart Cinema](dist/assets/overview.webp)
