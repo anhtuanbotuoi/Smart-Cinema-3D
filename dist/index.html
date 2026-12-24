@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d0f15">
+  <meta name="description" content="Trải nghiệm rạp phim 3D với ba vai người xem, nhân viên và quản trị. Chọn ghế, theo chân nhân vật, soát vé và xếp lịch chiếu trong mô phỏng.">
+  <title>Smart Cinema 3D</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/overview.webp" as="image">
+  <link rel="stylesheet" href="cinema.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="player.css">
+  <link rel="stylesheet" href="counter.css">
+  <link rel="stylesheet" href="street.css">
+  <script type="module" src="viewer.mjs"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M4 7h16M6 7l2 14h8l2-14M12 7l2-5h4M8 13h8"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><path d="M3 20h18M5 20V5h14v15m-10 0v-6h6v6M8 9h2m4 0h2"/></symbol>
+    <symbol id="control" viewBox="0 0 24 24"><path d="M8 5.5h8c3 0 4 1.4 4.6 4l1.7 7a2.5 2.5 0 0 1-4.2 2.3L15 15.6H9l-3.1 3.2a2.5 2.5 0 0 1-4.2-2.3l1.7-7c.6-2.6 1.6-4 4.6-4Z"/><path d="M6 11h4M8 9v4m7-1h.1M18 10h.1"/></symbol>
+    <symbol id="viewer" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v2z"/></symbol>
+    <symbol id="admin" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="10" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><rect x="3" y="17" width="7" height="4" rx="1.5"/><rect x="14" y="13" width="7" height="8" rx="1.5"/></symbol>
+    <symbol id="rotateIcon" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 6v6l4 2"/></symbol>
+      <symbol id="stairs" viewBox="0 0 24 24"><path d="M2 20h5v-5h5v-5h5V5h5M3 11l7-7M4 4h6v6"/></symbol>
+      <symbol id="escalator" viewBox="0 0 24 24"><path d="M2 16h4L16 6h6v4h-4L8 20H2zM7 12V8m-3 0h6M16 17h5v-5m0 5-5-5"/><circle cx="7" cy="4" r="1.3"/></symbol>
+   <symbol id="lift"  viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="3"/><path d="M8 8v9m-2.5-6.5L8 8l2.5 2.5M16 7v10m-2.5-2.5L16 17l2.5-2.5"/></symbol>
+      <symbol id="ticket" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v3a3 3 0 1 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 1 1-1ZM14 5v2m0 4v2m0 4v2"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M2 12h20M7 8h10M7 16h10"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.7"/><path d="M2 20v-1c0-7 14-7 14 0v1M16 5a3.6 3.6 0 0 1 0 6.7M18 14c3 .6 4 2 4 6"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12c5-10 15-10 20 0-5 10-15 10-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="stars" viewBox="0 0 24 24"><path d="m9 5 2.5 6L18 14l-6.5 2.5L9 23l-2.5-6.5L1 14l5.5-3ZM18 1v8m-4-4h8"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm-9 5 9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v7m0 4v7M9 9h6m4 0h2m-7 6h7"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a2.86 2.86 0 0 1 5.65.5c0 2.25-2.85 2.28-2.85 4.12m0 3.04h.01"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.86c0-1.08 1.07-1.73 2.05-1.16l12 7.14c.89.54.89 1.78 0 2.32l-12 7.14c-.98.57-2.05-.08-2.05-1.17Z" stroke="none"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M7 21h10M12 18v3"/></symbol>
+    <symbol id="seats" viewBox="0 0 24 24"><path d="M5 11V7.3A3.3 3.3 0 0 1 8.3 4h7.4A3.3 3.3 0 0 1 19 7.3V11M5 19v2m14-2v2"/><path d="M6 14.5h12V12a2 2 0 1 1 4 0v4a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-4a2 2 0 1 1 4 0v2.5Z"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="recenter" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><path d="M7 16.5C3.9 15.7 2 14 2 12c0-3 4.5-5.3 10-5.3S22 9 22 12s-4.5 5.3-10 5.3H9m3.4-3-3.4 3 3.4 3.1M12 3v5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="collapse" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+    <symbol id="projector" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="13" rx="3"/><circle cx="15.5" cy="11.5" r="3.25"/><path d="M5.5 10H8m-2.5 3H8m-2 5v2m12-2v2"/></symbol>
+    <symbol id="staff" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M9 3h6v5H9zM15 12h3m-3 4h3M6 18c0-3 6-3 6 0"/><circle cx="9" cy="12" r="1.8"/></symbol>
+    <symbol id="voice" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4zM17 8q3 4 0 8M20 5q5 7 0 14"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-6 4V7a3 3 0 0 1 3-3Z"/><path d="M8 11h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.6"/></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="7"/><path d="M12 3v6M5.5 10h13"/></symbol>
+    <symbol id="wheel" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="7"/><path d="M12 7v4" stroke-width="2.6"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <div id="app">
+    <header>
+      <div class="brand"><img src="./assets/logo.svg" alt="" width="38" height="38"><span>Smart Cinema <b>3D</b></span></div>
+      <div class="switch" id="roles" role="group" aria-label="Vai trò mô phỏng">
+        <button id="guestRole" data-act="guest" aria-pressed="true"><svg><use href="#viewer"/></svg>Người xem</button>
+        <button id="staffRole" data-act="staff" aria-pressed="false"><svg><use href="#staff"/></svg>Nhân viên</button>
+        <button id="adminRole" data-act="admin" aria-pressed="false"><svg><use href="#admin"/></svg>Quản trị rạp</button>
+      </div>
+      <div class="actions">
+        <button id="guide" aria-label="Hướng dẫn"><svg><use href="#help"/></svg><span>Hướng dẫn</span></button>
+        <button class="soft" id="myOrders" disabled data-act="orders"><svg><use href="#ticket"/></svg>Vé của tôi</button>
+        <button class="primary" id="mainAction" disabled data-act="book"><svg><use href="#ticket"/></svg>Tới quầy vé</button>
+      </div>
+    </header>
+    <main id="stage">
+      <div class="env" aria-hidden="true"></div>
+      <canvas id="ground" aria-hidden="true"></canvas>
+      <div id="scene" role="region" tabindex="0" aria-label="Mô hình 3D tương tác của Smart Cinema. Dùng các phím mũi tên để xoay, cộng và trừ để thu phóng, phím 0 để đặt lại.">
+        <img id="initial" src="./assets/overview.webp" alt="Tòa nhà Smart Cinema">
+        <canvas id="cinema" aria-hidden="true"></canvas>
+      </div>
+      <div class="heading" aria-live="polite" aria-atomic="true">
+        <h1 id="name">Smart Cinema</h1>
+        <div id="info"><span>3 tầng</span><i></i><span><svg><use href="#screen"/></svg>18 phòng chiếu</span><i></i><span><svg><use href="#seats"/></svg>1.104 ghế</span></div>
+        <div class="sceneActions">
+          <button class="primary" id="playNow" data-act="playNow" disabled><svg aria-hidden="true"><use href="#control"/></svg>Điều khiển nhân vật</button>
+          <button class="soft" id="quickChat" disabled data-act="quickChat"><svg><use href="#chat"/></svg>Gặp nhân viên</button>
+          <button class="soft" id="visitPark" disabled data-act="visitPark"><b class="littlePark">P</b>Bãi đỗ xe</button>
+          <button class="soft" id="zoneAction"  data-act="zone" hidden></button>
+        </div>
+      </div>
+      <div id="pins" hidden></div>
+      <div id="tools" aria-label="Điều khiển góc nhìn" role="group">
+        <div class="block">
+          <button id="zoomIn" aria-label="Phóng to" data-tip="Phóng to (+)"><svg><use href="#plus"/></svg></button>
+          <button id="zoomOut" aria-label="Thu nhỏ" data-tip="Thu nhỏ (−)"><svg><use href="#minus"/></svg></button>
+        </div>
+        <div class="block">
+          <button id="rotate" aria-label="Xoay tự động" data-tip="Xoay tự động" aria-pressed="false"><svg><use href="#orbit"/></svg></button>
+          <button id="reset" aria-label="Đặt lại góc nhìn" data-tip="Đặt lại góc nhìn (0)"><svg><use href="#recenter"/></svg></button>
+          <button id="project" aria-label="Tắt máy chiếu" data-tip="Tắt máy chiếu" aria-pressed="true"><svg><use href="#projector"/></svg></button>
+        </div>
+        <div class="block"><button id="full" aria-label="Toàn màn hình" data-tip="Toàn màn hình (F)"><svg><use href="#expand"/></svg></button></div>
+      </div>
+      <div class="bottom">
+        <div class="tipbar" id="hints">
+          <span><svg><use href="#mouse"/></svg><span id="dragLabel">Kéo để xoay</span></span>
+          <span><svg><use href="#wheel"/></svg>Cuộn để thu phóng</span>
+          <span><svg><use href="#move"/></svg>Chuột phải để di chuyển</span>
+        </div>
+        <div class="touchhint" id="mobileHints">Kéo để xoay · Chụm hai ngón để thu phóng</div>
+        <div class="controls">
+      <div class="switch" id="viewModes" role="group" aria-label="Chế độ xem">
+        <button id="outside" aria-pressed="true"><svg><use href="#building"/></svg>Tòa nhà</button>
+        <button id="perspective" aria-pressed="false"><svg><use href="#cube"/></svg>Mặt cắt</button>
+        <button id="plan" aria-pressed="false"><svg><use href="#map"/></svg>Mặt bằng</button>
+      </div>
+
+        <button id="cast" class="soft" data-act="sim"><svg><use href="#people"/></svg><span>Nhân vật</span></button>
+        <button class="soft" id="tour" aria-pressed="false"><svg><use href="#play"/></svg><span>Tham quan</span></button>
+        </div>
+        <nav id="rail" aria-label="Khu vực trong rạp"></nav>
+      </div>
+      <input id="localVideo" type="file" accept="video/*,.mp4,.webm" hidden>
+      <section id="experience" aria-label="Trải nghiệm trong rạp" hidden></section>
+      <div id="loading" role="status"><span class="loader"></span><span>Đang tải mô hình 3D</span></div>
+      <div id="error" hidden role="alert"><span>Không tải được mô hình.</span><button class="primary" id="retry">Thử lại</button></div>
+    </main>
+  </div>
+  <dialog id="trailers" aria-labelledby="trailerTitle"></dialog>
+  <dialog id="conversation" aria-labelledby="talkName"></dialog>
+  <dialog id="desk" aria-labelledby="deskTitle"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="helpHead"><h2 id="helpTitle">Trải nghiệm rạp 3D</h2><button id="close" aria-label="Đóng"><svg><use href="#x"/></svg></button></div>
+    <div class="helpLine"><svg><use href="#control"/></svg><div><strong>Điều khiển nhân vật</strong><p>Bắt đầu trên vỉa hè đối diện rạp. Nhấn R để đổi tốc độ xoay, G để bật hoặc tắt mũi tên và H để ẩn hoặc hiện lời thoại của khách. Chọn biểu tượng quyển sách để đọc lại hội thoại. Giữ chuột trái hoặc phải rồi kéo để nhìn quanh. Ở góc Theo vai và Tầm mắt, nhấn L để xoay bằng cách rê chuột, nhấn Esc để thả chuột. W tiến, S lùi, A và D đi ngang. Phím mũi tên và cần điều khiển cũng giữ nguyên góc nhìn. Chạm xuống sàn để đi, nhấn E để tương tác, M để chọn điểm đến. Bấm vào vai trò để đổi nhân vật. Nhấn V để đổi góc nhìn.</p></div></div>
+    <div class="helpLine"><svg><use href="#ticket"/></svg><div><strong>Người xem</strong><p>Bấm E ở cửa chính để vào sảnh. Tới quầy vé bên trái để gặp Linh hoặc tự chọn phim và ghế. Quét vé ở cổng. Mỗi tầng có 2 phòng VIP và 4 phòng thường. Nhấn M để tìm đúng cửa. Dùng thang máy để chọn tầng hoặc đi thang cuốn, thang bộ từng tầng một. Đến đúng cửa phòng, xếp hàng theo giờ chiếu. Khi đến lượt, nhấn E để vào. Nhấn E tại ghế để ngồi và chọn Xem từ ghế để phát trailer.</p></div></div>
+    <div class="helpLine"><svg><use href="#pin"/></svg><div><strong>Đường phố và bãi xe</strong><p>Có 33 nhà phố quanh rạp và một khoảng sân có hồ nước đối diện lối vào. Qua đường ở vạch trắng. Mở bản đồ bằng M để đi vòng quanh rạp hoặc tới bãi xe phía đông. Nhấn E ở bốt để gửi xe và dùng Tìm xe để quay lại đúng ô.</p></div></div>
+    <div class="helpLine"><svg><use href="#staff" /></svg><div><strong>Nhân viên</strong><p>Nhấn E tại quầy vé, quầy bắp nước hoặc cổng soát vé để tiếp khách. Chọn lời đáp hoặc nhập từ khóa theo gợi ý. Mở Sổ ca để xử lý phiếu dịch vụ và xem doanh số.</p></div></div>
+    <div class="helpLine"><svg><use href="#admin"/></svg><div><strong>Quản trị rạp</strong><p>Xem doanh thu, thêm phim, xếp lịch, khóa ghế hoặc nhập mã để soát vé. Ba vai trong mô phỏng dùng chung dữ liệu trên trình duyệt này.</p></div></div>
+    <div class="helpLine"><svg><use href="#mouse"/></svg><div><strong>Xoay rạp</strong><p>Kéo bằng chuột trái hoặc một ngón tay ở góc nhìn 3D.</p></div></div>
+    <div class="helpLine"><svg><use href="#move"/></svg><div><strong>Di chuyển và thu phóng</strong><p>Kéo bằng chuột phải để di chuyển, cuộn để thu phóng. Trên màn hình cảm ứng, dùng hai ngón tay.</p></div></div>
+    <div class="helpLine"><svg><use href="#pin"/></svg><div><strong>Khám phá từng khu vực</strong><p>Chọn nhãn phòng hoặc ảnh thu nhỏ. Chọn Tham quan để tự động xem lần lượt các khu vực.</p></div></div>
+    <div class="helpLine"><svg><use href="#projector"/></svg><div><strong>Máy chiếu</strong><p>Khi đã ngồi đúng ghế, bấm Xem từ ghế để chiếu đoạn mở đầu hoặc chọn video trên máy. Video chỉ phát tại trình duyệt của bạn.</p></div></div>
+    <div class="shortcuts"><div><kbd>0</kbd> Đặt lại</div><div><kbd>F</kbd> Toàn màn hình</div><div><kbd>Esc</kbd> Thoát</div></div>
+  </dialog>
+  <noscript>Hãy bật JavaScript để điều khiển mô hình rạp chiếu phim 3D.</noscript>
+</body>
+</html>

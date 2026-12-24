@@ -28,3 +28,5 @@ Mở [rạp phim trên máy](http://127.0.0.1:8000/). Trên Windows, có thể d
 ## Kiểm tra
 
 Chạy `node validate.mjs` từ thư mục gốc với Node.js 22. Toàn bộ web tĩnh nằm trong `dist/`. Dữ liệu mô phỏng lưu tại trình duyệt. Việc xem trailer trực tuyến cần kết nối mạng.
+
+Mô hình được chia thành 22 phần từ `cinema.glb.0` đến `cinema.glb.21`. Web tự tải và ghép các phần theo thứ tự khi khởi động.

@@ -1,0 +1,158 @@
+/* Character controls */
+.sceneActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;pointer-events:auto;width:fit-content}
+#playNow{padding:0 16px}
+#playNow svg{width:20px;height:20px}
+.sceneActions #zoneAction{margin-top:0}
+#rail{max-width:100%;gap:11px}
+:root{--thumb:clamp(96px,8.04vw,145px);--th:clamp(67px,6.19vw,104px)}
+.tile{font-size:clamp(12px,1.01vw,15px)}
+#experience.playing{--pane:#101622ed;--edgePlay:clamp(16px,2.7vw,42px);background:linear-gradient(180deg,#03081480 0%,transparent 26%,transparent 69%,#060b15b5 100%)}
+body:has(#experience.playing) #scene{cursor:crosshair}
+body:has(#experience.playing) #toast{top:17%;bottom:auto;background:#101722fa}
+.playerHeader,.navTools,.profileSwitch,.moveGuide,.navigator>div:first-child,.navigator>div:first-child span,.tripChip,.useBar,.useBar .line,.roleChoice,.looks,.pickMine,.snackRow,.passLinks{display:flex;align-items:center}
+.playerHeader,.navigator>div:first-child,.pickMine,.snackRow{justify-content:space-between}
+.playerHeader{position:absolute;top:var(--edgePlay);left:var(--edgePlay);right:var(--edgePlay);gap:12px;z-index:4}
+.navTools,.profileSwitch,.tripChip,.roleChoice,.looks{gap:9px}
+#experience .navTools .soft,.profileSwitch,.tripChip,.useBar,.navigator,.worldPin{background:var(--pane);border:1px solid #ffffff29;box-shadow:0 6px 25px #02061745;backdrop-filter:blur(12px)}
+#experience .navTools .soft{height:43px}
+#experience .navTools .soft:hover,.profileSwitch:hover,.tripChip:hover,.worldPin:hover{background:#303e51}
+#experience .navTools .leave{width:43px;padding:0}
+.profileSwitch{border-radius:14px;text-align:left;padding:10px 16px;line-height:1.35;gap:12px;font-weight:650;font-size:15px}
+.profileSwitch svg{width:24px;height:24px;color:var(--uniform)}
+.profileSwitch small{display:block;font-size:12px;font-weight:500;color:#c0c9db;margin-top:2px}
+.profileSwitch i{width:7px;height:7px;transform:rotate(45deg);border:solid #ccc;border-width:0 1.5px 1.5px 0;margin:-3px 3px 0 5px}
+#tripStrip{position:absolute;top:calc(var(--edgePlay) + 72px);left:var(--edgePlay);z-index:4}
+.tripChip{height:35px;max-width:46vw;padding:0 12px;border-radius:10px;font-size:12px}
+.tripChip svg{width:16px;height:16px;color:#71f3d1}.tripChip b{font-weight:500;color:#d8e3ed}.tripChip span{max-width:210px;overflow:hidden;text-overflow:ellipsis}
+#avatarTip,#pointRing,.worldPin{position:absolute}
+#avatarTip{transform:translate(-50%,-100%);background:#88ffdd;padding:4px 12px;font-size:13px;line-height:1.35;color:#102921;border-radius:9px;font-weight:700;z-index:2;box-shadow:0 3px 11px #03121152}
+#avatarTip:after,.worldPin:after{content:'';position:absolute;top:99%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#88ffdd}
+#pointRing{height:28px;width:53px;border:3px solid #75ffdb;border-radius:50%;transform:translate(-50%,-50%);background:#6bffd830;box-shadow:0 0 12px #84f8daa1}
+.worldPin,.worldPin:not(:disabled):active{transform:translate(-50%,-100%);font-size:13px;gap:6px;line-height:1.35;padding:8px 13px;border-radius:10px}
+.worldPin:after{border-top-color:#101622ed}
+.worldPin svg{width:16px;height:16px;color:#ff7183}
+.worldPin.recommended{border-color:#74e7d0;color:#a0fee8}.worldPin.recommended svg{color:inherit}
+.worldPin.recommended:after{border-top-color:#74e7d0}
+#gamePad{position:absolute;bottom:var(--edgePlay);left:var(--edgePlay);display:flex;align-items:center;gap:16px}
+#joystick{width:122px;height:122px;background:#101726b3;border:1px solid #ffffff4d;border-radius:50%;display:grid;place-items:center;position:relative;touch-action:none;pointer-events:auto;cursor:grab;box-shadow:inset 0 0 0 7px #0b132450,0 6px 22px #040c1b55}
+#joystick i{position:absolute;inset:0}#joystick:active{cursor:grabbing}
+#joystick:before,#joystick:after,#joystick i:before,#joystick i:after{position:absolute;content:'';width:0;height:0;border:5px solid transparent;border-bottom-color:#ebf0f8cd;left:calc(50% - 5px);top:7px}
+#joystick:after{transform:rotate(180deg);top:auto;bottom:7px}
+#joystick i:before{transform:rotate(-90deg);top:calc(50% - 5px);left:7px}
+#joystick i:after{transform:rotate(90deg);top:calc(50% - 5px);left:auto;right:7px}
+#joystick b{width:42%;height:42%;border-radius:50%;background:linear-gradient(140deg,#596479,#263044);border:1px solid #c8d6e587;box-shadow:0 4px 11px #0d172b95,inset 0 0 0 4px #d0eeff0c}
+.moveGuide{display:block;font-size:12px;line-height:2.5;color:white;text-shadow:0 2px 3px #050a14,0 0 8px #000}
+.moveGuide kbd,.navigator kbd{font-weight:650;font-size:11px;padding:3px 5px;background:#0a1121bd;border:1px solid #ffffff54;border-radius:5px}
+.moveGuide kbd{margin-right:3px}
+.useBar{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--edgePlay);border-radius:18px;padding:12px 16px 15px;gap:9px;flex-direction:column;z-index:4;max-width:94vw;min-width:220px;pointer-events:auto}
+#interactText{text-align:center;font-size:13px;line-height:1.5;color:#e2ebf8}
+.useBar .line{flex-wrap:nowrap;justify-content:center}.useBar .line:empty{display:none}
+.useBar .soft,.useBar .primary{height:43px;min-height:0}
+.useBar kbd{font-size:13px;font-weight:700;border-radius:6px;border:1px solid #ffffff70;background:#ffffff21;box-shadow:0 2px 0 #63102270;padding:2px 6px}
+.navigator{position:absolute;right:var(--edgePlay);bottom:var(--edgePlay);width:256px;border-radius:16px;padding:9px;z-index:3}
+.navigator>div:first-child{padding:1px 4px 8px;font-size:12px;font-weight:600}.navigator>div:first-child span{gap:6px}
+.navigator>div:first-child svg{height:16px;width:16px}
+.miniPlan{display:block;width:100%;height:100%;stroke:none;overflow:visible}
+.mapBoard{position:relative;width:100%;aspect-ratio:62/34.8}
+.mapPin:not(:disabled):active{transform:translate(-50%,-50%) scale(.97)}
+.mapPin{position:absolute;top:23%;transform:translate(-50%,-50%);height:23px;min-width:24px;padding:0 4px;background:#0d1423e6;border:1px solid #8790a566;font-weight:650;font-size:10px;letter-spacing:.2px;border-radius:6px}
+.mapPin svg{width:14px;height:14px}.mapPin:hover,.mapPin.on{background:#ce354c;border-color:#ff8898}
+.pin-hall4,.pin-food{left:11%}.pin-hall1,.pin-kiosk{left:30%}
+.pin-hall2,.pin-gate,.pin-street{left:50%}.pin-hall3,.pin-desk{left:70%}.pin-hall5,.pin-rest{left:89%}
+.mapPin.pin-kiosk,.mapPin.pin-desk,.mapPin.pin-food,.mapPin.pin-rest,.mapPin.pin-gate{top:54%}
+.mapPin.pin-street{top:85%}.mapPin.pin-lobby{display:none}
+.navigator .loc{filter:drop-shadow(0 0 1px #35ffcd)}
+.mapBoard .playerSpot{position:absolute;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:#4dffd9;border:2px solid #043129;box-shadow:0 0 0 3px #2fffd447;pointer-events:none}
+.places{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.place{display:block;border-radius:10px;overflow:hidden;border:1px solid #ffffff2e;background:#232937}
+.place:hover{border-color:white}.place.goal{border-color:#5ce1bd}
+.place img{display:block;width:100%;height:86px;object-fit:cover}.place span{display:block;line-height:1.5;padding:8px 0;font-size:13px}
+.mapNote{color:#c7cfdf;line-height:1.6;font-size:14px;margin:0 0 13px}
+.roleChoice>*{flex:1}.looks{flex-wrap:wrap;margin-top:11px}.looks .soft{width:calc(50% - 5px)}.looks i{width:15px;height:15px;border-radius:100%}
+.ticketActions{margin-top:16px}.ticketActions button{flex-grow:1}.passLinks{margin-top:10px}
+.pickMine{gap:12px;font-size:13px;padding-top:8px}.pickMine select{flex:1;max-width:70%!important}
+.snackRow{margin-top:10px;padding:9px 0 12px;border-bottom:1px solid #ffffff21}
+.snackRow b{width:20px;text-align:center}.snackRow .sub{margin-top:1px}
+.foodImg{width:100%;height:106px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+@media(max-width:1120px){
+ .moveGuide{display:none}.navigator{width:206px}.navigator .mapPin{min-width:21px;height:20px;font-size:10px}.mapPin svg{width:12px}
+ #rail{justify-content:flex-start;display:flex;align-self:stretch;width:100%;scroll-padding:15px;padding-left:var(--edge);padding-right:var(--edge)}
+ .sceneActions{margin-top:10px}.sceneActions button{min-height:34px;height:34px;font-size:13px;padding:0 12px!important}
+}
+@media(max-width:900px),(max-height:620px){
+ .navigator{display:none}#joystick{width:102px;height:102px}
+ .useBar{padding:10px;gap:6px;border-radius:14px}
+ #interactText{font-size:12px}.useBar .primary,.useBar .soft{height:38px;font-size:13px;padding:0 12px}
+ #experience.playing{--edgePlay:18px}
+}
+@media(max-width:760px){
+ #viewModes button,.controls .soft{font-size:12px;padding:0 8px;gap:3px}
+ .controls{gap:5px}.controls svg{display:none}
+ #rail{gap:11px}
+ .sceneActions{gap:7px}
+ #playNow,#zoneAction{margin-top:0!important;font-size:12px;gap:6px}
+ .places{grid-template-columns:repeat(3,1fr)}
+ .place img{height:68px}
+}
+@media(max-width:620px){
+ #experience.playing{--edgePlay:13px}
+ .playerHeader{gap:7px}.profileSwitch{font-size:13px;gap:7px;padding:7px 10px}
+ .profileSwitch i{margin-left:2px}.profileSwitch svg{width:18px;height:18px}.profileSwitch small{font-size:11px}
+ .navTools{gap:6px}.navTools button:first-child span{display:none}
+ #experience .navTools .soft{height:37px;min-height:37px;font-size:12px;padding:0 9px;gap:5px}
+ #experience .navTools .leave{width:37px}
+ #tripStrip{top:calc(var(--edgePlay) + 56px)}.tripChip{max-width:92vw;font-size:11px;height:32px;padding:0 10px}.tripChip span{max-width:33vw}
+ #gamePad{bottom:calc(28px + env(safe-area-inset-bottom))}
+ .useBar{left:auto;right:12px;bottom:calc(20px + env(safe-area-inset-bottom));transform:none;max-width:calc(100vw - 143px);min-width:0;padding:10px 11px;gap:6px}
+ .useBar .line{flex-wrap:wrap;gap:6px}.useBar .line button{flex:1;height:34px;font-size:12px;gap:4px;padding:0 8px}
+ .useBar kbd{display:none}.worldPin,.worldPin:not(:disabled):active{font-size:11px;padding:6px 10px}
+ #joystick{width:108px;height:108px}
+ .place img{height:58px}.place span{font-size:11px}.places{gap:7px}
+ .playerHeader .navTools .soft:first-child{width:37px}
+ .controls #viewModes button,.controls #cast,.controls #tour{font-size:11.5px;padding:0 7px}#viewModes{gap:1px}
+ .ticketActions{gap:7px}.ticketActions button{min-width:0}#desk .ticketActions button{font-size:12px;padding:0 9px;gap:4px}
+}
+@media(max-width:400px){
+ #tour span{display:none}.controls #tour svg{display:block;width:15px}.controls #tour{width:34px}#cast svg{display:none}
+ .sceneActions #playNow,.sceneActions #zoneAction{font-size:11.5px}
+ .ticketActions button svg{display:none}
+}
+@media(max-width:360px){
+ .controls #cast span{display:none}.controls #cast svg{display:block}
+ button#playNow{height:30px;font-size:12px;min-height:30px}
+ .sceneActions button svg{display:none}
+ #joystick{width:95px;height:95px}.useBar{max-width:calc(100vw - 125px)}
+}
+@media(orientation:landscape) and (max-height:545px){
+ :root{--th:clamp(42px,11.2vh,63px);--thumb:clamp(80px,10vw,110px)}
+ .sceneActions{gap:4px;margin-top:6px}.sceneActions #playNow,.sceneActions #zoneAction{font-size:11px;height:28px;min-height:28px;padding:0 9px!important}
+ .sceneActions svg{display:none}
+ #experience.playing{--edgePlay:10px}.profileSwitch{padding:5px 9px;gap:6px;font-size:12px}
+ .profileSwitch small{font-size:10px}.profileSwitch svg{width:17px;height:17px}
+ #experience .navTools .soft{height:32px;min-height:32px;padding:0 10px;font-size:12px}
+ #gamePad{bottom:12px}#joystick{width:90px;height:90px}
+ .useBar{padding:6px 9px;gap:4px;bottom:7px}.useBar .primary,.useBar .soft{height:29px;font-size:12px}.useBar kbd{display:none}
+ .useBar .line{gap:6px}#avatarTip{font-size:11px;padding:2px 8px}
+ #tripStrip{top:59px}.tripChip{font-size:10px;height:28px}
+ #interactText{font-size:11px}
+ .worldPin{font-size:11px;padding:5px 8px}
+}
+
+
+/* The film stays on the auditorium screen while keyboard or touch controls are used. */
+.eyes .hudTop .fileTitle{max-width:58vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#experience .hudBottom.videoControls{width:min(96%,620px);flex-wrap:wrap;pointer-events:auto}
+.videoTime{display:flex;gap:10px;flex:1 0 100%;align-items:center;font-variant-numeric:tabular-nums;font-size:13px;padding:0 7px}
+#seekVideo{flex:1;min-width:40px;accent-color:#ff4b60;height:24px;pointer-events:auto;cursor:pointer}
+@media(max-width:560px){#experience.eyes .hudBottom{flex-wrap:wrap;gap:7px}#experience.eyes .hudBottom button{font-size:13px;padding:0 10px}}
+@media(max-height:545px) and (orientation:landscape){#experience .hudBottom.videoControls{flex-wrap:nowrap;width:min(97%,740px)}.videoTime{flex:1;gap:5px;padding:0}#experience.eyes .hudBottom{flex-wrap:wrap;gap:5px}#experience.eyes .hudBottom button{font-size:12px;padding:0 8px}#experience.eyes .hudBottom svg{display:none}}
+
+.mapPin.pin-lift{left:57%;top:73%;color:#9af4e8}
+.upstairs .navigator{display:none}
+.mapPin.pin-escalator{left:43%;top:73%;color:#ffdc91}
+#experience.playing.riding>:not(.liftRide){display:none!important}
+#experience .liftRide:not([hidden]){position:absolute;z-index:35;top:clamp(12px,4%,48px);left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;padding:7px 8px 7px 17px;color:#edf6ff;background:#0d1727ee;border:1px solid #ffffff38;box-shadow:0 8px 28px #0004;border-radius:22px;pointer-events:auto;white-space:nowrap;font-size:14px}
+#experience .liftRide svg{width:20px;height:20px;color:#8df8dd}
+#experience .liftRide span{font-weight:550;color:#ffdb9d}
+#experience .liftRide button{height:30px;padding:0 13px;background:#ffffff17;border-radius:16px;color:#f3f7ff;font-size:12px}
+@media(max-width:450px){#experience .liftRide:not([hidden]){gap:10px;font-size:12px}#experience .liftRide svg{display:none}}
