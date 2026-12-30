@@ -1,0 +1,32 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Mở rạp trên máy",
+        "program": "${workspaceFolder}/local.mjs",
+        "cwd": "${workspaceFolder}",
+        "console": "internalConsole",
+        "serverReadyAction": {
+          "pattern": "Smart Cinema 3D\\s+(http://127\\.0\\.0\\.1:8000/)",
+          "uriFormat": "%s",
+          "action": "openExternally"
+        }
+      },
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Kiểm tra đơn 299.000 đồng",
+        "cwd": "${workspaceFolder}",
+        "program": "${workspaceFolder}/tests/nhom5.mjs"
+      }
+    ]
+  }
+}
