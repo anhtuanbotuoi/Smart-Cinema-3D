@@ -1,0 +1,27 @@
+{
+  "units": "metres",
+  "rows": 6,
+  "columns": 8,
+  "assets": {
+    "recliner": {
+      "file": "recliner.glb",
+      "triangles": 1456
+    },
+    "uv": {
+      "file": "uv.glb",
+      "triangles": 6372
+    },
+    "projector": {
+      "file": "projector.glb",
+      "triangles": 1932
+    },
+    "counter": {
+      "file": "counter.glb",
+      "triangles": 5788
+    },
+    "hall": {
+      "file": "hall.glb",
+      "triangles": 7452
+    }
+  }
+}
