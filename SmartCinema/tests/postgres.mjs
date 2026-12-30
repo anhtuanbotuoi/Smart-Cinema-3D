@@ -1,0 +1,20 @@
+import {PGlite} from '@electric-sql/pglite';
+import {btree_gist} from '@electric-sql/pglite/contrib/btree_gist';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const pg=new PGlite({extensions:{btree_gist}});
+for(const name of ['postgres','seed'])await pg.exec(readFileSync('docs/'+name+'.sql','utf8'));
+await pg.exec('SET search_path=cinema,public');
+assert.equal((await pg.query('SELECT count(*)::int AS n FROM screenings')).rows[0].n,18);
+const move=t=>pg.exec("INSERT INTO screenings(hall_id,license_id,starts_at,status,price) SELECT hall_id,license_id,starts_at+interval '"+t+" minutes','published',85000 FROM screenings WHERE id=1");
+await assert.rejects(move(119),/exclusion/);
+await move(120);
+await assert.rejects(pg.exec("UPDATE glasses_stock SET quantity=-1 WHERE state='uv'"),/check constraint/);
+await pg.exec("INSERT INTO receipts(request_id,method,ticket_vnd,food_vnd,service_vnd,split_vnd,quote) VALUES(gen_random_uuid(),'qr',75000,0,0,31500,'{}')");
+const sale=()=>pg.exec("INSERT INTO tickets(receipt_id,screening_id,hall_id,seat) SELECT r.id,s.id,s.hall_id,'B2' FROM receipts r,screenings s WHERE s.id=1");
+await sale();await assert.rejects(sale(),/unique/);
+await pg.exec('UPDATE tickets SET canceled_at=now()');
+await sale();await assert.rejects(pg.exec('DELETE FROM audit_events'),/append-only/);
+console.log('PostgreSQL schema + seed, seat exclusivity, cleanup, stock and append-only log passed.');
+await pg.close();
+
