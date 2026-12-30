@@ -1,0 +1,14 @@
+BEGIN;
+SET LOCAL search_path=cinema,public;
+INSERT INTO halls SELECT i,'Cinema '||lpad(i::text,2,'0'),1+(i-1)/6,'Silver Screen','Dolby Atmos',24,15,5 FROM generate_series(1,18) i;
+INSERT INTO seats SELECT h.id,chr(65+r)||c::text,CASE WHEN h.id IN(1,3,9,12,15,16) THEN 'vip' WHEN r=0 AND c=1 THEN 'access' WHEN r=5 THEN 'couple' ELSE 'regular' END,NULL,NULL FROM halls h CROSS JOIN generate_series(0,5) r CROSS JOIN generate_series(1,8) c;
+INSERT INTO films(title,genres,runtime,age) VALUES('Ánh sáng cuối phố',ARRAY['Tình cảm'],100,'T13');
+INSERT INTO editions(film_id,format,audio) VALUES(1,'RealD 3D','Phụ đề');
+INSERT INTO licenses(edition_id,distributor,valid,share) VALUES(1,'Hãng phim mô phỏng',daterange(current_date-2,current_date+31),42);
+INSERT INTO screenings(hall_id,license_id,starts_at,status,price) SELECT id,1,(current_date+1+time '18:00') AT TIME ZONE 'Asia/Ho_Chi_Minh','published',75000 FROM halls;
+INSERT INTO employees(badge,name) VALUES('NV01','Linh'),('NV02','Minh'),('NV03','An'),('NV04','Hà'),('NV05','Nam'),('NV06','Vy');
+INSERT INTO glasses_stock VALUES ('clean',120),('single',100),('uv',0),('bad',0),('retired',0);
+INSERT INTO supplies VALUES('corn','Hạt bắp','g',10000,600),('cups','Ly','cái',300,30),('syrup','Syrup','ml',5000,500),('limited','Ly 3D','cái',50,5),('straws','Ống hút','cái',300,30);
+INSERT INTO products VALUES('pop','Bắp rang',45000,NULL,true),('drink','Nước ngọt',25000,NULL,true);
+INSERT INTO recipes VALUES('pop','corn',60),('drink','cups',1),('drink','syrup',20),('drink','straws',1);
+COMMIT;
