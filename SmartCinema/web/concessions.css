@@ -1,0 +1,104 @@
+/* A concession menu and the on-screen copy of a numbered counter slip. */
+#desk.foodDesk{width:min(1040px,96vw);max-height:94dvh;background:#14151c;--peach:#ffca81;--paper:#f9f3e7;--pad:22px}
+.foodDesk .deskHead{padding:16px 22px;background:#1a191d}
+.foodDesk .deskHead h2{display:flex;align-items:center;gap:14px;color:var(--paper)}
+.foodDesk .deskHead small{font-size:.875rem;background:#352d26;color:var(--peach);padding:5px 10px;border-radius:7px;letter-spacing:normal;white-space:nowrap}
+.foodDesk .deskFoot{background:#111218}
+.foodDesk #deskContent{padding:0}
+.market{display:grid;grid-template-columns:minmax(0,1fr) 289px;align-items:start}
+.displayMenu{padding:0 18px 20px;min-width:0}
+.categories{position:sticky;top:0;z-index:1;display:flex;gap:20px;align-items:center;background:#14151cfb;padding:0 4px;margin-bottom:16px;border-bottom:1px solid #ffffff16}
+.foodCat{border-radius:0;min-height:52px;padding:2px 3px 0;color:#b1b5c3;font-size:.96rem;white-space:nowrap;border-bottom:3px solid transparent}
+.foodCat[aria-pressed=true]{color:var(--paper);border-color:#ff4b58}
+.foodCat:hover{color:white}
+.foodGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.foodTile{display:flex;flex-direction:column;background:#21222b;border:1px solid #ffffff14;border-radius:14px;overflow:hidden}
+.foodTile.picked{border-color:#ff6370;box-shadow:0 0 0 .6px #ff637032}
+.dishArt{height:clamp(108px,16.4vh,149px);overflow:hidden;display:grid;place-items:center;background:linear-gradient(107deg,#332319,#100e10 80%);position:relative}
+.realProduct{display:block;height:100%;width:auto;aspect-ratio:1;background:url('./assets/snack-selection.webp') no-repeat;background-size:400% 300%;mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%);transform:scale(1.09)}
+.realProduct.iced{background-image:url('./assets/cold-drinks.webp');background-size:500% 200%;transform:scale(.98)}
+.dishArt .menuArt{width:70px;height:70px}
+.unavailable .dishArt>span{opacity:.37;filter:saturate(.55)}
+.dishArt>b{position:absolute;padding:5px 9px;border-radius:7px;font-size:.85rem;color:white;background:#141115}
+.dishText{padding:12px 13px 4px;flex:1}
+#desk .dishText h3,#desk .billTitle h3{margin:0;font-size:1rem;line-height:1.28;color:#fff6ed}
+.dishText p{font-size:.875rem;line-height:1.38;color:#b9bdce;margin:5px 0}
+.priceLine,.portions,.billTitle,.billSum,.billLocation,.billItem,.trayLine,#callSlip{display:flex;align-items:center;gap:8px}
+.priceLine{justify-content:space-between;flex-wrap:wrap;padding:4px 12px 12px;row-gap:5px}
+.priceLine strong{font-size:.925rem;white-space:nowrap;color:var(--peach);font-variant-numeric:tabular-nums}
+.portions{gap:5px;font-size:.9rem}
+.portions b{min-width:15px;text-align:center}
+.portion,.billDelete{border-radius:50%;width:34px;height:34px;padding:0;background:#ffffff14}
+.portion svg,.billDelete svg{width:17px;height:17px}
+.portion[data-act=more]{background:#ea3749;color:white}
+.portion:hover{background:#5c5b62}
+.portion[data-act=more]:hover{background:#ff5261}
+.billDelete{background:none;width:27px;height:27px;color:#b9bdcc}
+.billDelete:hover{background:#ffffff15;color:white}
+.foodBill{position:sticky;top:0;display:flex;flex-direction:column;max-height:calc(94dvh - 117px);background:#1c1e27;margin:16px 16px 16px 0;padding:18px;border-radius:14px;border:1px solid #ffffff15;min-width:0}
+.billTitle,.billSum{justify-content:space-between}
+.billTitle span{color:var(--peach);font-weight:600;font-size:.87rem}
+.chooseTicket{display:grid;min-width:0;margin:20px 0 12px;font-size:.875rem;color:#bcc1d2;gap:7px}
+#desk .chooseTicket select{width:100%;max-width:none;min-width:0;font-size:.88rem;height:40px;background-color:#14161e}
+.billLines{overflow:auto;scrollbar-width:thin;min-height:64px;border-top:1px dashed #ffffff2d;border-bottom:1px dashed #ffffff2d}
+.billItem{padding:11px 0;font-size:.9rem}
+.billItem+.billItem{border-top:1px solid #ffffff13}
+.billItem>b{color:#ffd192}
+.billItem>div{flex:1}
+.billItem strong{font-weight:500;display:block;color:#c2c6d4;font-size:.84rem;margin-top:4px}
+.billIntro{padding:42px 16px;text-align:center;color:#bcc1cf;font-size:.92rem}
+.billIntro svg{color:var(--peach);width:32px;height:32px}
+.billIntro p{line-height:1.55;margin:12px 0 0}
+.billIntro strong{color:white;font-size:1.12rem}
+.billSum{margin:18px 0 16px}
+.billSum span{font-size:.92rem}
+.billSum strong{font-size:1.18rem;color:var(--peach)}
+.billBottom .primary{width:100%;min-height:44px}
+.billLocation{margin-top:13px;font-size:.87rem;color:#c9cddd;justify-content:center}
+.billLocation svg{width:15px;height:15px}
+.specialMeal{margin-bottom:14px}
+#callSlip,.trayLine{padding:12px 14px;gap:13px;border-radius:14px;border:1px solid #ffcf7833;color:#fff;background:#1e1a1cf7;--chip:#ffc972}
+#callSlip{position:absolute;z-index:4;top:var(--edge);right:var(--edge);box-shadow:0 8px 26px #0006;pointer-events:auto}
+#callSlip[hidden]{display:none}
+#callSlip strong,.trayLine>strong{font-size:1.55rem;letter-spacing:.04em;border-right:1px dashed #ffffff54;padding-right:12px;color:var(--chip);font-variant-numeric:tabular-nums}
+#callSlip.isReady,.trayLine.isReady{--chip:#66e8c1;border-color:#65e4c850;background:#102422f5}
+#callSlip b,#callSlip span,.trayLine b{display:block;font-size:.925rem}
+#callSlip span{font-size:.84rem;color:#c2cacc;margin-top:5px}
+#callSlip .primary{background:#66e8c1;color:#102523;box-shadow:none}
+.trayLine{margin-top:12px;flex-wrap:wrap}
+.trayLine .grow{flex:1;min-width:135px}
+.trayLine .sub{margin:4px 0 0}
+@media(max-width:1020px){.market{grid-template-columns:minmax(0,1fr) 265px}.foodGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.categories{gap:12px}}
+@media(max-width:790px),(max-height:535px){
+ .market{display:flex;flex-direction:column;align-items:stretch}
+ .displayMenu,.foodBill{display:contents}
+ .chooseTicket{order:-2;margin:12px 14px 3px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+ #desk .chooseTicket select{max-width:66%}
+ .billTitle{display:none}
+ .categories{order:-1;justify-content:space-between;gap:4px;padding:0 12px;margin:0 0 10px}
+ .foodCat{min-height:46px;font-size:.875rem}
+ .foodDesk .deskHead{padding:10px 14px}
+ .foodDesk .deskHead h2{font-size:1.1rem;gap:7px}
+ .foodDesk .deskHead small{padding:4px 6px;font-size:.795rem}
+ .foodGrid{margin:0 12px;gap:9px}
+ .billLines{margin:8px 12px;min-height:0}
+ .billLines:has(.billIntro){display:none}
+ .billBottom{position:sticky;bottom:0;padding:9px 12px;display:grid;grid-template-columns:1fr 1fr;background:#1c1e27fa;border-top:1px solid #ffffff20;gap:3px 6px}
+ .billSum{margin:0;grid-column:1;flex-wrap:wrap;gap:3px 8px}
+ .billLocation{grid-column:1;justify-content:start;margin:0;font-size:.75rem;gap:3px}
+ .billSum span{font-size:.8rem}
+ .billSum strong{font-size:1rem}
+ .billBottom .primary{grid-column:2;grid-row:1/3;padding-inline:5px}
+ .specialMeal{margin:0 12px 12px}
+ .dishArt{height:112px}
+ .dishText{padding:9px 9px 2px}
+ .priceLine{padding:7px 8px 10px}
+ .priceLine strong{font-size:.86rem}
+ #desk .dishText h3{font-size:.93rem}
+ .dishText p{font-size:.83rem}
+ .foodDesk .deskFoot{display:none}
+ .foodDesk#desk{max-height:96dvh}
+ #callSlip{top:auto;bottom:calc(var(--foot) + var(--th) + 70px);right:auto;left:50%;transform:translateX(-50%);width:max-content;padding:8px 11px}
+}
+@media(max-width:360px){.foodCat{font-size:.8rem}.categories{padding:0 7px}.foodDesk .deskHead h2{font-size:1rem}.billLocation svg{display:none}}
+@media(max-height:535px){#callSlip{bottom:auto;top:12px;left:auto;right:12px;transform:none}.foodGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
